@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+
+# Build outputs
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# Environment & secrets
+.env
+backend/.env
+frontend/.env
+
+# Runtime uploads & temporary media
+backend/uploads/
+backend/tmp/
+*.mp4
+*.webm
+*.wav
+*.mp3
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
