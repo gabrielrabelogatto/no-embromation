@@ -148,3 +148,30 @@ export const HelpCircleIcon: React.FC<IconProps> = ({ size = 16, className }) =>
     <line x1="12" y1="17" x2="12.01" y2="17" />
   </svg>
 );
+
+export const VolumeIcon: React.FC<IconProps> = ({ size = 16, className }) => (
+  <svg {...baseProps(size, className)}>
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+  </svg>
+);
+
+export const SparkIcon: React.FC<IconProps> = ({ size = 16, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" />
+  </svg>
+);
+
+export const FlameIcon: React.FC<IconProps> = ({ size = 16, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M12 2c.5 4.2 5 6.3 5 11a5 5 0 1 1-10 0c0-2.5 1.4-4.5 2.5-6 .3 1.7 1.3 2.5 2.5 2.5-.6-2.4-.5-5 0-7.5z" />
+  </svg>
+);
+
+export const BookOpenIcon: React.FC<IconProps> = ({ size = 16, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M2 4h7a4 4 0 0 1 3 1.4A4 4 0 0 1 15 4h7v14h-7a3 3 0 0 0-3 3 3 3 0 0 0-3-3H2z" />
+    <line x1="12" y1="5.4" x2="12" y2="21" />
+  </svg>
+);

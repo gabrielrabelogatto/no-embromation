@@ -8,6 +8,16 @@ export interface TranscriptSegment {
   text: string;
 }
 
+export interface CoachLesson {
+  translation_pt: string;
+  focus_expression: string;
+  focus_meaning_pt: string;
+  why_natives_use_it_pt: string;
+  pronunciation_tip_pt: string;
+  extra_example_en: string;
+  extra_example_pt: string;
+}
+
 export interface Challenge {
   id: string;
   order: number;
@@ -22,6 +32,7 @@ export interface Challenge {
   expected_answer: string;
   hint_pt: string;
   explanation_pt: string;
+  lesson: CoachLesson;
 }
 
 export interface SessionPublic {
@@ -42,9 +53,17 @@ export interface AnswerEvaluation {
   challenge_id: string;
   is_correct: boolean;
   score: number;
+  xp_earned: number;
+  reaction_title_pt: string;
   feedback_pt: string;
   ideal_answer: string;
   explanation_pt: string;
+}
+
+export interface CoachHelpResponse {
+  challenge_id: string;
+  reply_pt: string;
+  breakdown_items: string[];
 }
 
 export interface SkillBreakdown {

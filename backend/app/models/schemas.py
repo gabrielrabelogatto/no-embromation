@@ -13,6 +13,16 @@ class TranscriptSegment(BaseModel):
     text: str
 
 
+class CoachLesson(BaseModel):
+    translation_pt: str
+    focus_expression: str
+    focus_meaning_pt: str
+    why_natives_use_it_pt: str
+    pronunciation_tip_pt: str
+    extra_example_en: str
+    extra_example_pt: str
+
+
 class Challenge(BaseModel):
     id: str
     order: int
@@ -27,6 +37,7 @@ class Challenge(BaseModel):
     expected_answer: str
     hint_pt: str
     explanation_pt: str
+    lesson: CoachLesson
 
 
 class SessionCreateYouTubeRequest(BaseModel):
@@ -60,9 +71,22 @@ class AnswerEvaluation(BaseModel):
     challenge_id: str
     is_correct: bool
     score: int = Field(ge=0, le=100)
+    xp_earned: int = Field(default=0, ge=0)
+    reaction_title_pt: str
     feedback_pt: str
     ideal_answer: str
     explanation_pt: str
+
+
+class CoachHelpRequest(BaseModel):
+    challenge_id: str
+    user_question: str = ""
+
+
+class CoachHelpResponse(BaseModel):
+    challenge_id: str
+    reply_pt: str
+    breakdown_items: list[str] = Field(default_factory=list)
 
 
 class SkillBreakdown(BaseModel):

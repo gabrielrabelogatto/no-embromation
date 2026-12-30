@@ -1,5 +1,6 @@
 import {
   AnswerEvaluation,
+  CoachHelpResponse,
   DifficultyLevel,
   SessionPublic,
   SessionReport,
@@ -86,6 +87,22 @@ export async function submitAnswer(
     }),
   });
   return handleResponse<AnswerEvaluation>(res);
+}
+
+export async function requestCoachHelp(
+  sessionId: string,
+  challengeId: string,
+  userQuestion = ""
+): Promise<CoachHelpResponse> {
+  const res = await fetch(`${API_BASE}/api/sessions/${sessionId}/help`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      challenge_id: challengeId,
+      user_question: userQuestion,
+    }),
+  });
+  return handleResponse<CoachHelpResponse>(res);
 }
 
 export async function fetchSessionReport(sessionId: string): Promise<SessionReport> {

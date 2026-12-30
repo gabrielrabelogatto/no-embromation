@@ -9,6 +9,8 @@ from app.config import settings
 from app.models.schemas import (
     AnswerEvaluation,
     AnswerSubmission,
+    CoachHelpRequest,
+    CoachHelpResponse,
     DifficultyLevel,
     SessionCreateYouTubeRequest,
     SessionPublic,
@@ -24,6 +26,7 @@ from app.services.virtual_mind import (
     build_session_report,
     evaluate_answer,
     generate_challenges,
+    generate_extra_help,
 )
 
 app = FastAPI(title=settings.app_name, version=settings.app_version)
@@ -147,6 +150,23 @@ def submit_answer(session_id: str, submission: AnswerSubmission) -> AnswerEvalua
     evaluation = evaluate_answer(challenge, submission.user_answer)
     session.answers[challenge.id] = (submission.user_answer, evaluation)
     return evaluation
+
+
+@app.post("/api/sessions/{session_id}/help", response_model=CoachHelpResponse)
+async def get_coach_help(
+    session_id: str, payload: CoachHelpRequest
+) -> CoachHelpResponse:
+    session = SESSIONS.get(session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Sessao nao encontrada.")
+
+    challenge = next(
+        (c for c in session.public.challenges if c.id == payload.challenge_id), None
+    )
+    if not challenge:
+        raise HTTPException(status_code=404, detail="Desafio nao encontrado nesta sessao.")
+
+    return await generate_extra_help(challenge, payload.user_question)
 
 
 @app.get("/api/sessions/{session_id}/report", response_model=SessionReport)
