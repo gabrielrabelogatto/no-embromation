@@ -3,16 +3,38 @@ node_modules/
 frontend/node_modules/
 backend/.venv/
 backend/venv/
+.venv/
+venv/
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Build outputs
+# Build outputs (ignora qualquer artefato de build nos commits)
+dist/
+dist-ssr/
+build/
+out/
 frontend/dist/
 frontend/dist-ssr/
+frontend/build/
+frontend/.vite/
+backend/build/
+backend/dist/
+*.egg-info/
+*.tsbuildinfo
 *.local
+
+# Logs & caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+.pytest_cache/
 
 # Environment & secrets
 .env
+.env.*
 backend/.env
 frontend/.env
 
@@ -29,3 +51,4 @@ backend/tmp/
 .idea/
 .DS_Store
 Thumbs.db
+Microsoft/
